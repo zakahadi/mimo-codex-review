@@ -41,7 +41,7 @@ coverage.xml
 # NOTE: data/tracker.sqlite and reports/*.md ARE committed — they are the
 # proof bundle. Use a fresh DB locally if you want to start clean.
 data/*.sqlite-journal
-reports/*.md
+# NOTE: reports/*.md ARE committed.
 .env
 
 # OS
