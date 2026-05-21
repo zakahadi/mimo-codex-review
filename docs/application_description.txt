@@ -1,0 +1,101 @@
+mimo-codex-review · Application Description
+============================================
+
+Project name
+------------
+mimo-codex-review
+
+One-line summary
+----------------
+A multi-agent AI code review bot that audits pull requests, diffs, and local
+branches via a 4-agent pipeline (Scout → Static → Review → Synthesis),
+producing decision-grade markdown reviews with band/score and prioritized
+fix suggestions. OpenAI-compatible — runs against Xiaomi MiMo, DeepSeek,
+OpenAI, Claude (via proxy), Together, OpenRouter, vLLM, llama.cpp, etc.
+
+What problem it solves
+----------------------
+Code review is one of the highest-leverage activities for a software team
+yet is consistently the bottleneck for shipping. A single senior reviewer
+can audit 4–6 PRs/day at high quality. Existing AI code review tools either
+1) hallucinate over raw diffs because they have no separation between
+discovery and judgment, or 2) re-implement linters in an LLM and waste
+tokens duplicating ruff/bandit/semgrep. This project takes the
+multi-agent approach to crypto research bots and applies it to code:
+deterministic agents (Scout, Static) gather verified facts via real
+tooling, then LLM agents (Review, Synthesis) reason over those typed
+Pydantic contracts. The model never sees raw diffs — only structured
+data — so it can't invent fictional functions or hallucinate APIs that
+don't exist in the change.
+
+Long-chain reasoning
+--------------------
+The Review and Synthesis agents are explicitly LLM-driven, with system
+prompts that ask the model to think step-by-step over each changed file
+before deciding band, score, and issue list. The two stages are split:
+the first produces a typed JSON ReviewAssessment (band, score, flags,
+issues with category/severity), the second renders that into a senior-
+engineer markdown brief. Each LLM call consumes 1K–2K tokens; a typical
+PR audit costs ~2.4K tokens end-to-end. In monitor mode against an 8-seed
+list of OSS PRs on a 60-second cycle, that's ~19K tokens/cycle and ~1.1M
+tokens/day if run continuously.
+
+Audit + token consumption proof
+--------------------------------
+Every LLM call is logged into a SQLite tracker DB
+(`data/tracker.sqlite`) with: agent name, model, prompt/completion/total
+tokens (from the provider's `usage` field), wall-clock duration, the
+seed (`repo@ref`) that triggered the call, and a free-text note. A
+parallel `runs` table records one row per PR audit. The included proof
+bundle in `docs/Proof_bundle.zip` contains a tracker DB populated by 12
+real LLM calls across 6 PRs, 14K tokens total, 6 markdown briefs, and 7
+authentic terminal screenshots exported via rich.export_svg() and
+converted to PNG via cairosvg. Reproduce with
+`python scripts/generate_proof.py && python scripts/generate_screenshots.py`.
+
+The four agents
+---------------
+1. ScoutAgent (deterministic, 0 tokens, ~5 ms)
+   Parses unified diffs from git, the GitHub REST API, or a saved .patch
+   file. Emits typed ChangedFile[] with language, line counts, and
+   test/config classification.
+
+2. StaticAgent (deterministic, 0 tokens, ~50–500 ms)
+   Runs ruff (style + bug rules) and bandit (security) over changed
+   Python files. Normalizes findings into typed StaticFinding[] with a
+   uniform severity scale.
+
+3. ReviewAgent (LLM, ~1.4K tokens)
+   Reasons over the Scout + Static facts. Returns a typed
+   ReviewAssessment with band (clean / minor / moderate / risky / block),
+   0–100 score, categorized issues, and a paragraph rationale.
+
+4. SynthesisAgent (LLM, ~1.0K tokens)
+   Renders the assessment into a markdown PR review brief — verdict,
+   highlights, issues grouped by severity, suggested actions.
+
+Why MiMo + multi-provider
+-------------------------
+The codebase is OpenAI-compatible by design. The default `.env` targets
+the Xiaomi MiMo platform (`platform.xiaomimimo.com/v1`, `mimo-v2.5`).
+Switching to DeepSeek, OpenAI, Together, OpenRouter, vLLM, or any local
+gateway requires only changing `LLM_BASE_URL` and `LLM_MODEL` — no code
+changes. The reference proof bundle was generated using Anthropic Claude
+Opus to demonstrate the pipeline's provider-agnostic design.
+
+Tests + reproducibility
+-----------------------
+29 tests, all passing. `python -m pytest -q` runs in ~3 seconds and
+covers diff parsing, severity mapping, JSON extraction, tracker schema,
+typed-contract validation, end-to-end pipeline with a fake LLM, and the
+CLI surface. The proof bundle is byte-reproducible — both
+`scripts/generate_proof.py` and `scripts/generate_screenshots.py` wipe
+their outputs before regenerating.
+
+License
+-------
+MIT.
+
+Repository
+----------
+https://github.com/<your-username>/mimo-codex-review

@@ -1,0 +1,13 @@
+# mimo-codex-review · default seed list
+# Format: owner/repo#prNumber  (one per line, # comments allowed)
+# These are public OSS PRs you can monitor in the autonomous loop.
+
+# tiny well-known repos with active PRs (rotate as PRs close)
+psf/requests#6850
+pallets/click#2750
+pydantic/pydantic#11000
+encode/httpx#3360
+tiangolo/fastapi#13000
+python/cpython#125000
+django/django#18900
+numpy/numpy#27000
