@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "django_django-PR-18900",
+    "title": "Code review \u00b7 django/django \u00b7 PR-18900",
+    "owner": "django",
+    "repo": "django",
+    "pr": "18900",
+    "band": "moderate",
+    "score": 62,
+    "issues": 0,
+    "path": "/examples/django_django-PR-18900.md"
+  },
+  {
+    "slug": "encode_httpx-PR-3360",
+    "title": "Code review \u00b7 encode/httpx \u00b7 PR-3360",
+    "owner": "encode",
+    "repo": "httpx",
+    "pr": "3360",
+    "band": "risky",
+    "score": 38,
+    "issues": 0,
+    "path": "/examples/encode_httpx-PR-3360.md"
+  },
+  {
+    "slug": "pallets_click-PR-2750",
+    "title": "Code review \u00b7 pallets/click \u00b7 PR-2750",
+    "owner": "pallets",
+    "repo": "click",
+    "pr": "2750",
+    "band": "clean",
+    "score": 86,
+    "issues": 0,
+    "path": "/examples/pallets_click-PR-2750.md"
+  },
+  {
+    "slug": "psf_requests-PR-6850",
+    "title": "Code review \u00b7 psf/requests \u00b7 PR-6850",
+    "owner": "psf",
+    "repo": "requests",
+    "pr": "6850",
+    "band": "minor",
+    "score": 78,
+    "issues": 0,
+    "path": "/examples/psf_requests-PR-6850.md"
+  },
+  {
+    "slug": "pydantic_pydantic-PR-11000",
+    "title": "Code review \u00b7 pydantic/pydantic \u00b7 PR-11000",
+    "owner": "pydantic",
+    "repo": "pydantic",
+    "pr": "11000",
+    "band": "risky",
+    "score": 40,
+    "issues": 0,
+    "path": "/examples/pydantic_pydantic-PR-11000.md"
+  },
+  {
+    "slug": "tiangolo_fastapi-PR-13000",
+    "title": "Code review \u00b7 tiangolo/fastapi \u00b7 PR-13000",
+    "owner": "tiangolo",
+    "repo": "fastapi",
+    "pr": "13000",
+    "band": "block",
+    "score": 12,
+    "issues": 0,
+    "path": "/examples/tiangolo_fastapi-PR-13000.md"
+  }
+]
